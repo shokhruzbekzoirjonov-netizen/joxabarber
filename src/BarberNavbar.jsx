@@ -4,8 +4,29 @@ import { Scissors } from "lucide-react";
 const TELEGRAM_BOT_TOKEN = "8952129410:AAGCxdTKV9F9_Vb40vftG1qCSULsVBPiOMc";
 const TELEGRAM_CHAT_ID = "-5012396870";
 const BARBER_SECRET = "joxabarber6766"; // Sartaroshning maxfiy kodi
+const INSTAGRAM_USER = "joxa.berber";   // Instagram profil nomi
 
-// ====== MIJOZLARNI QIZIQTIRADIGAN GAPLAR (shu yerdan o'zgartiring) ======
+// Xato bermaydigan tayyor Instagram SVG ikonkasi
+function InstagramIcon({ size = 18, color = "currentColor" }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+// ====== MIJOZLARNI QIZIQTIRADIGAN GAPLAR ======
 const HIGHLIGHTS = [
   "✂️ Har bir mijoz uchun individual yondashuv va zamonaviy imidj",
   "👑 O'z ishining ustalaridan yuqori darajadagi xizmat va qulay muhit",
@@ -17,7 +38,6 @@ const MON = ["Yan", "Fev", "Mar", "Apr", "May", "Iyun", "Iyul", "Avg", "Sen", "O
 const MON_FULL = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
 const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
 
-// Oldingi original oltin-qora ranglar
 const C = {
   bg: "#1C1B1A", card: "#242220", cream: "#F3EDE3", dim: "#c9c2b4",
   gold: "#C9A227", goldB: "#E4BE3F", green: "#3F7A5B", red: "#A6453A",
@@ -25,7 +45,6 @@ const C = {
   redBg: "rgba(166,69,58,0.14)", redBd: "rgba(166,69,58,0.55)",
 };
 
-// Apple shrifti
 const appleFont = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', sans-serif";
 
 const pad = (n) => (n < 10 ? "0" + n : "" + n);
@@ -114,7 +133,6 @@ function Modal({ onClose, title, sub, children }) {
 }
 
 export default function BarberNavbar() {
-  // Bugungi kundan boshlab shu oyning oxirgi kunigacha bo'lgan sanalarni hisoblash
   const dates = useMemo(() => {
     const t = new Date();
     t.setHours(0, 0, 0, 0);
@@ -131,7 +149,7 @@ export default function BarberNavbar() {
   const [date, setDate] = useState(dates[0]);
   const [bookings, setBookings] = useState({});
   const [loading, setLoading] = useState(true);
-  const [modal, setModal] = useState(null); // { type: "book" | "cancel" | "unblockDay", time }
+  const [modal, setModal] = useState(null);
   const [ism, setIsm] = useState("");
   const [tel, setTel] = useState("");
   const [secretCode, setSecretCode] = useState("");
@@ -160,7 +178,6 @@ export default function BarberNavbar() {
   }, [toast]);
 
   const isDayOff = !!bookings["__DAM_OLISH__"];
-  // Sartarosh maxfiy kodni Ism yoki Telefon maydoniga yozsa darhol aniqlanadi
   const isBarber =
     ism.trim().toLowerCase() === BARBER_SECRET ||
     tel.trim().toLowerCase() === BARBER_SECRET;
@@ -268,7 +285,6 @@ export default function BarberNavbar() {
       const inputDigits = digits(tel);
       const isSecret = tel.trim().toLowerCase() === BARBER_SECRET;
 
-      // Mijozning o'z telefon raqami yoki sartaroshning maxfiy kodi bo'lsagina bekor qilinadi
       if (!isSecret && (!inputDigits || inputDigits !== digits(b.tel))) {
         return setErr("Telefon raqam navbat olgan raqamga mos kelmadi.");
       }
@@ -290,17 +306,42 @@ export default function BarberNavbar() {
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap');`}</style>
 
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "28px 18px 80px" }}>
-        {/* Header */}
-        <div style={{ display: "flex", alignItems: "center", gap: 16, paddingBottom: 22, borderBottom: "1px solid rgba(243,237,227,0.12)", marginBottom: 28 }}>
-          <div style={{ width: 52, height: 52, borderRadius: "50%", border: `1.5px solid ${C.gold}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-            <Scissors size={24} color={C.goldB} strokeWidth={2} />
+        {/* Header + Instagram tugmasi */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 14, paddingBottom: 22, borderBottom: "1px solid rgba(243,237,227,0.12)", marginBottom: 28 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ width: 52, height: 52, borderRadius: "50%", border: `1.5px solid ${C.gold}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <Scissors size={24} color={C.goldB} strokeWidth={2} />
+            </div>
+            <div>
+              <h1 style={{ fontFamily: appleFont, fontWeight: 800, fontSize: 27, letterSpacing: "-0.03em", lineHeight: 1.1, margin: 0 }}>Joxa Barber</h1>
+              <p style={{ fontSize: 12.5, color: C.gold, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 5, marginBottom: 0, fontWeight: 700 }}>
+                Barbershop &middot; Jizzax
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 style={{ fontFamily: appleFont, fontWeight: 800, fontSize: 27, letterSpacing: "-0.03em", lineHeight: 1.1, margin: 0 }}>Joxa Barber</h1>
-            <p style={{ fontSize: 12.5, color: C.gold, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 5, marginBottom: 0, fontWeight: 700 }}>
-              Barbershop &middot; Jizzax
-            </p>
-          </div>
+
+          <a
+            href={`https://instagram.com/${INSTAGRAM_USER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "9px 14px",
+              borderRadius: 10,
+              background: "rgba(201,162,39,0.1)",
+              border: `1px solid ${C.gold}`,
+              color: C.goldB,
+              textDecoration: "none",
+              fontSize: 13.5,
+              fontWeight: 700,
+              fontFamily: appleFont,
+            }}
+          >
+            <InstagramIcon size={18} color={C.goldB} />
+            <span>@{INSTAGRAM_USER}</span>
+          </a>
         </div>
 
         {/* Mijozlarni qiziqtiradigan gaplar */}
@@ -402,7 +443,19 @@ export default function BarberNavbar() {
             </div>
           ))}
         </div>
-        <div style={{ textAlign: "center", marginTop: 40, fontSize: 12, fontWeight: 700, color: "rgba(243,237,227,0.3)" }}>Joxa Barber &middot; Jizzax</div>
+
+        {/* Footer + Instagram link */}
+        <div style={{ textAlign: "center", marginTop: 40, fontSize: 12.5, fontWeight: 700, color: "rgba(243,237,227,0.4)" }}>
+          <div>Joxa Barber &middot; Jizzax</div>
+          <a
+            href={`https://instagram.com/${INSTAGRAM_USER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, color: C.goldB, textDecoration: "none", marginTop: 8, fontSize: 13 }}
+          >
+            <InstagramIcon size={15} color={C.goldB} /> Instagram: @{INSTAGRAM_USER}
+          </a>
+        </div>
       </div>
 
       {/* Book modal */}
