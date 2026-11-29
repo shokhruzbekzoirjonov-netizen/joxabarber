@@ -133,13 +133,15 @@ function Modal({ onClose, title, sub, children }) {
 }
 
 export default function BarberNavbar() {
+  // Bugungi kundan boshlab 12 oy (365 kun) davomida sanalarni chiqarish
   const dates = useMemo(() => {
     const t = new Date();
     t.setHours(0, 0, 0, 0);
-    const lastDayOfMonth = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
-    const remainingDays = lastDayOfMonth - t.getDate() + 1;
+    const endDate = new Date(t);
+    endDate.setFullYear(endDate.getFullYear() + 1);
+    const totalDays = Math.round((endDate - t) / (1000 * 60 * 60 * 24));
 
-    return Array.from({ length: remainingDays }, (_, i) => {
+    return Array.from({ length: totalDays }, (_, i) => {
       const d = new Date(t);
       d.setDate(d.getDate() + i);
       return d;
@@ -354,7 +356,7 @@ export default function BarberNavbar() {
           ))}
         </div>
 
-        {/* Date (Oyning oxirgi kunigacha) */}
+        {/* Date (12 oy / 365 kun) */}
         <SectionLabel num="01" title="Sanani tanlang" />
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 14, marginBottom: 30 }}>
           {dates.map((d) => {
